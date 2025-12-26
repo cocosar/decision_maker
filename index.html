@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decision Maker - Tragamonedas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Panel de opciones -->
+        <div class="options-panel">
+            <h2>Tus Opciones</h2>
+            <div class="input-group">
+                <input type="text" id="optionInput" placeholder="Escribe una opción..." maxlength="20">
+                <button id="addBtn" class="btn-add">+</button>
+            </div>
+            <ul id="optionsList" class="options-list"></ul>
+            <p class="hint">Mínimo 2 opciones para jugar</p>
+        </div>
+
+        <!-- Máquina Tragamonedas -->
+        <div class="slot-machine-wrapper">
+            <div class="slot-machine">
+                <!-- Luces superiores -->
+                <div class="top-lights">
+                    <span class="light"></span>
+                    <span class="light"></span>
+                    <span class="light"></span>
+                    <span class="light"></span>
+                    <span class="light"></span>
+                    <span class="light"></span>
+                    <span class="light"></span>
+                </div>
+
+                <!-- Título -->
+                <div class="machine-title">
+                    <span class="star">★</span>
+                    <h1>DECISION MAKER</h1>
+                    <span class="star">★</span>
+                </div>
+
+                <!-- Pantalla de carretes -->
+                <div class="reels-container">
+                    <div class="reels-window">
+                        <div class="reel" id="reel1">
+                            <div class="reel-strip">
+                                <div class="reel-item">?</div>
+                            </div>
+                        </div>
+                        <div class="reel" id="reel2">
+                            <div class="reel-strip">
+                                <div class="reel-item">?</div>
+                            </div>
+                        </div>
+                        <div class="reel" id="reel3">
+                            <div class="reel-strip">
+                                <div class="reel-item">?</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Línea central -->
+                    <div class="center-line"></div>
+                </div>
+
+                <!-- Luces inferiores -->
+                <div class="bottom-lights">
+                    <span class="light"></span>
+                    <span class="light"></span>
+                    <span class="light"></span>
+                    <span class="light"></span>
+                    <span class="light"></span>
+                </div>
+
+                <!-- Base de la máquina -->
+                <div class="machine-base">
+                    <div class="coin-slot"></div>
+                </div>
+            </div>
+
+            <!-- Palanca -->
+            <div class="lever-container">
+                <div class="lever-base"></div>
+                <button class="lever" id="lever" aria-label="Jalar palanca">
+                    <div class="lever-handle"></div>
+                    <div class="lever-arm"></div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Panel de resultado -->
+        <div class="result-panel" id="resultPanel">
+            <div class="jackpot-text">¡DECIDIDO!</div>
+            <div class="result-option" id="resultOption"></div>
+            <button class="btn-reset" id="resetBtn">Jugar de nuevo</button>
+        </div>
+    </div>
+
+    <!-- Confeti container -->
+    <canvas id="confetti"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
