@@ -30,6 +30,37 @@
 }
 
 /* ================================
+   Taylor Swift Theme Variables
+   ================================ */
+:root.taylor-swift-theme {
+    /* Background - Dreamy pink/purple gradient */
+    --bg-gradient-start: #2d1b4e;
+    --bg-gradient-end: #4a2c5a;
+    
+    /* Machine colors - Pink and gold */
+    --machine-gold: #ffd700;
+    --machine-gold-light: #ffe44d;
+    --machine-gold-dark: #ffb700;
+    --machine-red: #ff69b4;
+    --machine-red-dark: #ff1493;
+    --machine-cream: #fff8f0;
+    
+    /* Reel colors */
+    --reel-bg: #1a0a2e;
+    --reel-border: #ff69b4;
+    
+    /* Accent colors - Taylor Swift palette */
+    --neon-pink: #ff69b4;
+    --neon-cyan: #dda0dd;
+    --neon-yellow: #ffd700;
+    --neon-green: #ffb6c1;
+    
+    /* Text */
+    --text-light: #ffffff;
+    --text-gold: #ffd700;
+}
+
+/* ================================
    Base Styles
    ================================ */
 * {
@@ -620,6 +651,195 @@ body {
 }
 
 /* ================================
+   Theme Toggle Button
+   ================================ */
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid var(--machine-gold);
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    color: var(--text-gold);
+    font-size: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1) rotate(15deg);
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+    background: rgba(212, 175, 55, 0.2);
+}
+
+.theme-toggle:active {
+    transform: scale(0.95) rotate(0deg);
+}
+
+.star-icon {
+    display: inline-block;
+    transition: transform 0.3s ease;
+    text-shadow: 0 0 10px currentColor;
+}
+
+.theme-toggle:hover .star-icon {
+    transform: rotate(180deg) scale(1.2);
+}
+
+/* Taylor Swift theme active state */
+:root.taylor-swift-theme .theme-toggle {
+    border-color: var(--neon-pink);
+    color: var(--neon-pink);
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+    background: rgba(255, 105, 180, 0.1);
+}
+
+:root.taylor-swift-theme .theme-toggle:hover {
+    box-shadow: 0 6px 20px rgba(255, 105, 180, 0.6);
+    background: rgba(255, 105, 180, 0.2);
+}
+
+:root.taylor-swift-theme .star-icon {
+    animation: sparkle 2s ease-in-out infinite;
+    text-shadow: 
+        0 0 10px var(--neon-pink),
+        0 0 20px var(--neon-pink),
+        0 0 30px var(--text-gold);
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.7;
+        transform: scale(1.1);
+    }
+}
+
+/* Taylor Swift theme specific adjustments */
+:root.taylor-swift-theme body {
+    background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+    position: relative;
+    overflow-x: hidden;
+}
+
+:root.taylor-swift-theme body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 20% 50%, rgba(255, 105, 180, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(221, 160, 221, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(255, 215, 0, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+:root.taylor-swift-theme .container {
+    position: relative;
+    z-index: 1;
+}
+
+:root.taylor-swift-theme .slot-machine {
+    background: linear-gradient(180deg, var(--machine-red) 0%, var(--machine-red-dark) 100%);
+    box-shadow: 
+        0 0 0 8px var(--machine-gold),
+        0 0 0 12px var(--machine-gold-dark),
+        0 20px 60px rgba(255, 105, 180, 0.3),
+        inset 0 5px 20px rgba(255, 255, 255, 0.2);
+}
+
+:root.taylor-swift-theme .light {
+    background: var(--neon-pink);
+    box-shadow: 
+        0 0 10px var(--neon-pink),
+        0 0 20px var(--neon-pink),
+        0 0 30px var(--text-gold),
+        inset 0 -3px 5px rgba(0, 0, 0, 0.3);
+}
+
+:root.taylor-swift-theme .light:nth-child(2n) {
+    background: var(--text-gold);
+    box-shadow: 
+        0 0 10px var(--text-gold),
+        0 0 20px var(--text-gold),
+        0 0 30px var(--neon-pink),
+        inset 0 -3px 5px rgba(0, 0, 0, 0.3);
+}
+
+:root.taylor-swift-theme .light:nth-child(3n) {
+    background: var(--neon-cyan);
+    box-shadow: 
+        0 0 10px var(--neon-cyan),
+        0 0 20px var(--neon-cyan),
+        0 0 30px var(--neon-pink),
+        inset 0 -3px 5px rgba(0, 0, 0, 0.3);
+}
+
+:root.taylor-swift-theme .reel-item:nth-child(odd) {
+    color: var(--neon-pink);
+}
+
+:root.taylor-swift-theme .reel-item:nth-child(even) {
+    color: var(--text-gold);
+}
+
+:root.taylor-swift-theme .reels-container {
+    border-color: var(--machine-gold);
+    box-shadow: 
+        inset 0 0 30px rgba(255, 105, 180, 0.3),
+        0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+:root.taylor-swift-theme .options-panel h2 {
+    color: var(--neon-pink);
+    text-shadow: 0 0 10px var(--neon-pink), 0 0 20px var(--text-gold);
+}
+
+:root.taylor-swift-theme .machine-title {
+    background: linear-gradient(180deg, #4a2c5a 0%, #2d1b4e 100%);
+    border-color: var(--machine-gold);
+}
+
+:root.taylor-swift-theme .machine-title h1 {
+    text-shadow: 
+        0 0 10px var(--text-gold),
+        0 0 20px var(--text-gold),
+        0 0 40px var(--neon-pink);
+}
+
+:root.taylor-swift-theme .result-panel {
+    background: linear-gradient(135deg, #4a2c5a 0%, #2d1b4e 100%);
+    border-color: var(--machine-gold);
+    box-shadow: 
+        0 0 0 8px var(--machine-gold-dark),
+        0 0 60px rgba(255, 215, 0, 0.4),
+        0 0 100px rgba(255, 105, 180, 0.3),
+        0 30px 60px rgba(0, 0, 0, 0.5);
+}
+
+:root.taylor-swift-theme .result-option {
+    color: var(--neon-pink);
+    text-shadow: 
+        0 0 20px var(--neon-pink),
+        0 0 40px var(--neon-pink),
+        0 0 60px var(--text-gold);
+}
+
+/* ================================
    Responsive Design
    ================================ */
 @media (max-width: 600px) {
@@ -700,6 +920,14 @@ body {
         to {
             transform: translateY(-80px);
         }
+    }
+    
+    .theme-toggle {
+        width: 45px;
+        height: 45px;
+        font-size: 20px;
+        top: 15px;
+        right: 15px;
     }
 }
 

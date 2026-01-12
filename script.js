@@ -20,12 +20,14 @@ class SlotMachine {
         this.slotMachine = document.querySelector('.slot-machine');
         this.confettiCanvas = document.getElementById('confetti');
         this.confettiCtx = this.confettiCanvas.getContext('2d');
+        this.themeToggle = document.getElementById('themeToggle');
         
         // State
         this.options = [];
         this.isSpinning = false;
         this.confettiParticles = [];
         this.animationId = null;
+        this.isTaylorSwiftTheme = false;
         
         // Get reel item height based on screen size
         this.reelItemHeight = this.getReelItemHeight();
@@ -49,6 +51,10 @@ class SlotMachine {
         });
         this.lever.addEventListener('click', () => this.pullLever());
         this.resetBtn.addEventListener('click', () => this.reset());
+        this.themeToggle.addEventListener('click', () => this.toggleTheme());
+        
+        // Load saved theme preference
+        this.loadTheme();
         
         // Resize handler
         window.addEventListener('resize', () => {
@@ -265,11 +271,34 @@ class SlotMachine {
     // Confetti System
     // ================================
     
+    toggleTheme() {
+        this.isTaylorSwiftTheme = !this.isTaylorSwiftTheme;
+        
+        if (this.isTaylorSwiftTheme) {
+            document.documentElement.classList.add('taylor-swift-theme');
+        } else {
+            document.documentElement.classList.remove('taylor-swift-theme');
+        }
+        
+        // Save theme preference
+        localStorage.setItem('taylorSwiftTheme', this.isTaylorSwiftTheme.toString());
+    }
+    
+    loadTheme() {
+        const savedTheme = localStorage.getItem('taylorSwiftTheme');
+        if (savedTheme === 'true') {
+            this.isTaylorSwiftTheme = true;
+            document.documentElement.classList.add('taylor-swift-theme');
+        }
+    }
+    
     startConfetti() {
         this.confettiParticles = [];
         
-        // Create particles
-        const colors = ['#ff6b9d', '#00f5ff', '#ffeb3b', '#39ff14', '#d4af37', '#ff4444'];
+        // Create particles - use theme-appropriate colors
+        const colors = this.isTaylorSwiftTheme 
+            ? ['#ff69b4', '#ffd700', '#dda0dd', '#ffb6c1', '#ff1493', '#ffc0cb']
+            : ['#ff6b9d', '#00f5ff', '#ffeb3b', '#39ff14', '#d4af37', '#ff4444'];
         
         for (let i = 0; i < 150; i++) {
             this.confettiParticles.push({
@@ -341,4 +370,5 @@ let slotMachine;
 document.addEventListener('DOMContentLoaded', () => {
     slotMachine = new SlotMachine();
 });
+
 
